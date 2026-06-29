@@ -1,0 +1,11 @@
+
+  _   _      _ _         ____             _               ____              _
+ | | | | ___| | | ___   / ___| _ __  _ __(_)_ __   __ _  | __ )  ___   ___ | |_
+ | |_| |/ _ \ | |/ _ \  \___ \| '_ \| '__| | '_ \ / _` | |  _ \ / _ \ / _ \| __|
+ |  _  |  __/ | | (_) |  ___) | |_) | |  | | | | | (_| | | |_) | (_) | (_) | |_
+ |_| |_|\___|_|_|\___/  |____/| .__/|_|  |_|_| |_|\__, | |____/ \___/ \___/ \__|
+                               |_|                  |___/
+
+ :: Spring Boot ${spring-boot.version} ::   [ Profile: ${spring.profiles.active:default} ]
+ :: Seminar Topics: Auto Configuration | Starter | Embedded WAS | Profile | Actuator ::
+

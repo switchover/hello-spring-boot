@@ -1,0 +1,71 @@
+# =========================================================
+# 공통 설정 (모든 Profile에 적용)
+# =========================================================
+spring:
+  application:
+    name: hello-spring-boot
+
+  # [Auto Configuration - JPA]
+  # spring-boot-starter-data-jpa가 있으면 아래 설정 없이도
+  # H2 DataSource + EntityManagerFactory가 자동 구성된다.
+  # 여기서는 콘솔 접근과 SQL 로그만 활성화한다.
+  h2:
+    console:
+      enabled: true          # http://localhost:8080/h2-console
+      path: /h2-console
+
+  jpa:
+    show-sql: true
+    defer-datasource-initialization: true  # data.sql이 Hibernate 초기화 후 실행되도록 보장
+    properties:
+      hibernate:
+        format_sql: true
+
+# =========================================================
+# [Actuator]
+# management 하위 설정으로 노출 엔드포인트를 제어한다.
+# =========================================================
+management:
+  endpoints:
+    web:
+      exposure:
+        # 세미나용: 모두 노출 (운영 환경에서는 최소화할 것)
+        include: "*"
+  endpoint:
+    health:
+      show-details: always   # 커스텀 HealthIndicator 상세 정보 표시
+
+# =========================================================
+# [Auto Configuration 데모]
+# true로 변경하면 시작 시 자동 등록된 Bean 목록을 출력한다.
+# =========================================================
+demo:
+  auto-config:
+    show-beans: true
+
+# =========================================================
+# 공통 앱 정보 (Profile별 application-{profile}.yml에서 오버라이드)
+# =========================================================
+app:
+  name: Hello Spring Boot
+  description: 기본 설정
+  datasource-type: H2 In-Memory
+
+---
+# =========================================================
+# [Profile 환경 분리]
+# spring.config.activate.on-profile 로 Profile별 설정을 분리한다.
+# 파일을 하나로 유지하거나 application-dev.yml 처럼 별도 파일로 분리 가능.
+# =========================================================
+spring:
+  config:
+    activate:
+      on-profile: local
+
+server:
+  port: 8080
+
+app:
+  name: Hello Spring Boot [LOCAL]
+  description: 로컬 개발 환경 - H2 콘솔 활성화, SQL 로그 출력
+  datasource-type: H2 In-Memory (local)

@@ -1,0 +1,48 @@
+# =========================================================
+# [Profile: prod]
+# 실행: java -jar hello-spring-boot.jar --spring.profiles.active=prod
+#
+# 민감 정보(패스워드 등)는 환경변수 또는 외부 설정으로 주입한다:
+#   export DB_PASSWORD=secret
+#   java -jar hello-spring-boot.jar --spring.profiles.active=prod
+# =========================================================
+server:
+  port: 80
+
+spring:
+  h2:
+    console:
+      enabled: false    # 운영환경에서 H2 콘솔 비활성화
+
+  datasource:
+    # 운영에서는 실제 DB를 사용 (예시 - 실제 운영 시 변경 필요)
+    # url: jdbc:mysql://prod-db:3306/proddb
+    # driver-class-name: com.mysql.cj.jdbc.Driver
+    # username: ${DB_USER}
+    # password: ${DB_PASSWORD}
+    #
+    # 이 예제에서는 H2를 그대로 사용 (개념 데모용)
+    url: jdbc:h2:mem:proddb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    show-sql: false       # 운영환경에서 SQL 로그 비활성화
+    hibernate:
+      ddl-auto: validate  # 운영환경에서 스키마 자동변경 금지
+
+app:
+  name: Hello Spring Boot [PROD]
+  description: 운영 환경 - SQL 로그 비활성화, H2 콘솔 비활성화
+  datasource-type: H2 In-Memory (prod demo)
+
+# Actuator: 운영환경에서는 health, info만 노출
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never   # 운영환경에서 상세 정보 숨김

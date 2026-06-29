@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        [1] Starter 의존성 관리
+        spring-boot-starter-parent를 parent로 선언하면
+        - 모든 Spring Boot Starter 버전을 일괄 관리
+        - Java 버전, 인코딩, 플러그인 기본 설정이 자동 적용
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.6</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.github.switchover.example</groupId>
+    <artifactId>hello-spring-boot</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <name>hello-spring-boot</name>
+    <description>Spring Boot 세미나 예제 프로젝트 - Auto Configuration, Starter, Embedded WAS, Profile, Actuator</description>
+
+    <properties>
+        <java.version>21</java.version>
+    </properties>
+
+    <dependencies>
+        <!--
+            [2] Starter 의존성
+            spring-boot-starter-web 하나로:
+            - Spring MVC
+            - Tomcat (Embedded WAS)
+            - Jackson (JSON)
+            - Validation
+            등 웹 개발에 필요한 의존성이 모두 포함됨
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--
+            [3] Actuator Starter
+            애플리케이션 모니터링/관리 엔드포인트 자동 제공
+            /actuator/health, /actuator/info, /actuator/metrics 등
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!--
+            [4] H2 In-Memory DB
+            별도 DB 설치 없이 Auto Configuration으로 DataSource 자동 구성
+            spring.datasource.url 미설정 시 자동으로 H2 사용
+        -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- JPA Starter: EntityManagerFactory, TransactionManager 자동 구성 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+                [5] Spring Boot Maven Plugin
+                - 실행 가능한 Fat JAR 생성 (java -jar로 바로 실행)
+                - Embedded Tomcat이 JAR 안에 포함됨
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

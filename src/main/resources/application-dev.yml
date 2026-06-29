@@ -1,0 +1,30 @@
+# =========================================================
+# [Profile: dev]
+# 실행: ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+#        java -jar hello-spring-boot.jar --spring.profiles.active=dev
+# =========================================================
+server:
+  port: 8081
+
+spring:
+  datasource:
+    # 개발 서버에 별도 H2 파일 DB 사용 (재시작해도 데이터 유지)
+    url: jdbc:h2:file:./data/devdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update    # 테이블 스키마 자동 갱신
+
+app:
+  name: Hello Spring Boot [DEV]
+  description: 개발 환경 - 파일 기반 H2, 포트 8081
+  datasource-type: H2 File (dev)
+
+# Actuator: dev에서는 상세 정보 노출
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
